@@ -204,7 +204,7 @@ def client(request):
     ("auth", "status"),
     [
         (DEFAULT, 200),
-        (None, status.HTTP_403_FORBIDDEN),
+        (None, status.HTTP_401_UNAUTHORIZED),
         (BearerAuth, status.HTTP_401_UNAUTHORIZED),
     ],
 )
@@ -333,7 +333,7 @@ async def test_get_healpix_validation(
         "pixels": [0],
     }
     response = await mock_client.post("/alerts/healpix/skymap", json=query)
-    assert response.status_code == status.HTTP_422_UNPROCESSABLE_ENTITY
+    assert response.status_code == status.HTTP_422_UNPROCESSABLE_CONTENT
 
 
 @pytest.mark.parametrize(
@@ -782,12 +782,12 @@ async def test_repost_alert_chunk(
 @pytest.mark.asyncio
 async def test_post_alert_unauthorized(integration_client: httpx.AsyncClient):
     response = await integration_client.post("/alerts", content=b"")
-    assert response.status_code == status.HTTP_403_FORBIDDEN
+    assert response.status_code == status.HTTP_401_UNAUTHORIZED
 
 
 @pytest.mark.usefixtures("_mock_auth")
 @pytest.mark.asyncio
 async def test_post_alert_malformed(mock_client: httpx.AsyncClient):
     response = await mock_client.post("/alerts", content=b"")
-    assert response.status_code == status.HTTP_422_UNPROCESSABLE_ENTITY
+    assert response.status_code == status.HTTP_422_UNPROCESSABLE_CONTENT
     assert response.headers["x-exception"] == "cannot read header - is it an avro file?"

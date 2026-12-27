@@ -132,13 +132,13 @@ async def deserialize_avro_body(
         reader = fastavro.reader(io.BytesIO(data))
     except ValueError as exc:
         raise HTTPException(
-            status.HTTP_422_UNPROCESSABLE_ENTITY, headers={"x-exception": str(exc)}
+            status.HTTP_422_UNPROCESSABLE_CONTENT, headers={"x-exception": str(exc)}
         ) from exc
     try:
         content, schema = list(reader), reader.writer_schema
     except StopIteration as exc:
         raise HTTPException(
-            status.HTTP_422_UNPROCESSABLE_ENTITY, headers={"x-exception": str(exc)}
+            status.HTTP_422_UNPROCESSABLE_CONTENT, headers={"x-exception": str(exc)}
         ) from exc
     return content, schema  # type: ignore[return-value]
 
@@ -752,7 +752,7 @@ def create_stream_from_query(
             )
     except NoSuchColumnError as exc:
         raise HTTPException(
-            status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail={"msg": f"unknown candidate field {exc.args[0]}"},
         ) from None
 

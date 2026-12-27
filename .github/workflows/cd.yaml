@@ -58,7 +58,12 @@ jobs:
     - name: Smoke test
       run: |
         container=$(docker run -d "${{ steps.docker_build.outputs.imageid }}")
-        sleep 1
+        for _ in $(seq 1 30); do
+          if docker logs "$container" 2>&1 | grep -q "Application startup complete"; then
+            break
+          fi
+          sleep 1
+        done
         docker stop -s INT -t 5 $container
         docker logs $container
         exit $(docker wait $container)
