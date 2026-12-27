@@ -13,7 +13,7 @@ import logging
 import math
 import operator
 import time
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from contextlib import contextmanager
 from typing import (
     Any,
@@ -387,7 +387,9 @@ class ArchiveDB(ArchiveDBClient):
                 chunk_size=block_size,
             )
         )
-        return result.inserted_primary_key[0]
+        primary_key = result.inserted_primary_key
+        assert primary_key is not None
+        return primary_key[0]
 
     def _fill_read_queue(
         self,
@@ -1032,7 +1034,10 @@ class ArchiveDB(ArchiveDBClient):
         self, candidate_filter: FilterClause
     ) -> ColumnElement[bool]:
         Candidate = self.get_table("candidate")
-        ops = {
+        # Explicit annotation needed: operator.{eq,ne,...} and
+        # sqlalchemy.Column.{in_,notin_} don't share an inferrable common
+        # callable type as of mypy 2.5.
+        ops: dict[str, Callable[[Any, Any], Any]] = {
             "$eq": operator.eq,
             "$ne": operator.ne,
             "$gt": operator.gt,

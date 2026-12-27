@@ -64,6 +64,11 @@ relative_files = true
 [tool.pytest.ini_options]
 minversion = "6.0"
 addopts = "--showlocals -r a -v --integration"
+# All @pytest_asyncio.fixture()s in this repo are already function-scoped
+# (the default); set this explicitly so pytest-asyncio's
+# PytestDeprecationWarning about the unset default doesn't get escalated to
+# an error by filterwarnings below.
+asyncio_default_fixture_loop_scope = "function"
 filterwarnings = [
     "error",
     "default::pytest.PytestUnraisableExceptionWarning",
