@@ -210,7 +210,7 @@ class ArchiveUpdater(ArchiveDBClient):
 
         # collect the ids of the rows in an array and insert into the bridge table
         bridge = self._meta.tables[f"alert_{label}_pivot"]
-        source: Select[Any] = select(
+        source: Select[Any, Any] = select(
             bindparam("alert_id"),
             func.array_agg(history.columns[f"{label}_id"]),
         ).where(target)
