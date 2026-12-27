@@ -169,7 +169,7 @@ def post_alert_chunk(
         ContentMD5=md5,
         Metadata={"schema-name": schema["name"], "schema-version": schema["version"]},
     )
-    assert 200 <= s3_response["ResponseMetadata"]["HTTPStatusCode"] < 300  # noqa: PLR2004
+    assert 200 <= s3_response["ResponseMetadata"]["HTTPStatusCode"] < 300
 
     try:
         archive.insert_alert_chunk(
@@ -276,7 +276,7 @@ def get_alerts_for_object(
     """
     Get all alerts for the given object.
     """
-    chunk_id, alerts = archive.get_alerts_for_object(
+    _chunk_id, alerts = archive.get_alerts_for_object(
         objectId,
         jd_start=jd_start,
         jd_end=jd_end,
@@ -714,7 +714,7 @@ def create_stream_from_query(
     try:
         if isinstance(query, AlertQuery):
             if query.cone:
-                condition, order = archive._cone_search_condition(  # noqa: SLF001
+                condition, order = archive._cone_search_condition(
                     ra=query.cone.ra,
                     dec=query.cone.dec,
                     radius=query.cone.radius,
@@ -724,14 +724,14 @@ def create_stream_from_query(
                     candidate_filter=query.candidate,
                 )
             else:
-                condition, order = archive._time_range_condition(  # noqa: SLF001
+                condition, order = archive._time_range_condition(
                     programid=programid,
                     jd_start=query.jd.gt,
                     jd_end=query.jd.lt,
                     candidate_filter=query.candidate,
                 )
         elif isinstance(query, ObjectQuery):
-            condition, order = archive._object_search_condition(  # noqa: SLF001
+            condition, order = archive._object_search_condition(
                 objectId=query.objectId,
                 programid=programid,
                 jd_start=query.jd.gt,
@@ -742,7 +742,7 @@ def create_stream_from_query(
             pixels: dict[int, list[int]] = {}
             for region in query.regions:
                 pixels[region.nside] = pixels.get(region.nside, []) + region.pixels
-            condition, order = archive._healpix_search_condition(  # noqa: SLF001
+            condition, order = archive._healpix_search_condition(
                 pixels=pixels,
                 jd_min=query.jd.gt,
                 jd_max=query.jd.lt,
@@ -758,7 +758,7 @@ def create_stream_from_query(
 
     name = secrets.token_urlsafe(32)
     try:
-        conn = archive._engine.connect()  # noqa: SLF001
+        conn = archive._engine.connect()
     except sqlalchemy.exc.TimeoutError as exc:
         conn.close()
         raise HTTPException(
@@ -770,13 +770,13 @@ def create_stream_from_query(
             f"set statement_timeout={settings.stream_query_timeout * 1000};"
         )
     )
-    group_id = archive._create_read_queue(conn, name, query.chunk_size)  # noqa: SLF001
+    group_id = archive._create_read_queue(conn, name, query.chunk_size)
     conn.commit()
 
     # create stream in the background
     def create_stream() -> None:
         try:
-            archive._fill_read_queue(conn, condition, order, group_id, query.chunk_size)  # noqa: SLF001
+            archive._fill_read_queue(conn, condition, order, group_id, query.chunk_size)
             conn.commit()
         finally:
             conn.close()

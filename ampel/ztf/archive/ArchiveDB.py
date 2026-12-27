@@ -217,7 +217,7 @@ class ArchiveDB(ArchiveDBClient):
         topic: str,
         group_name: str,
         block_size: int,
-        selection: slice = slice(None),  # noqa: B008
+        selection: slice = slice(None),
     ) -> dict[str, Any]:
         Groups = self._meta.tables["read_queue_groups"]
         Queue = self._meta.tables["read_queue"]
@@ -879,7 +879,7 @@ class ArchiveDB(ArchiveDBClient):
         Alert = self._meta.tables["alert"]
 
         with self.connect() as conn:
-            chunk_id, alerts = self._fetch_alerts_with_condition(
+            _chunk_id, alerts = self._fetch_alerts_with_condition(
                 conn,
                 Alert.c.candid == candid,
                 with_history=with_history,
@@ -1135,7 +1135,7 @@ class ArchiveDB(ArchiveDBClient):
         center = func.ll_to_earth(dec, ra)
         loc = func.ll_to_earth(Candidate.c.dec, Candidate.c.ra)
 
-        pix = Candidate.c._hpx  # noqa: SLF001
+        pix = Candidate.c._hpx
 
         nside, ranges = ranges_for_cone(ra, dec, radius, max_nside=self.NSIDE)
         scale = (self.NSIDE // nside) ** 2
@@ -1194,7 +1194,7 @@ class ArchiveDB(ArchiveDBClient):
         # elements in your OR clause, which can end up dominating the runtime of the query.
 
         # use stored healpix column
-        pix = Candidate.c._hpx  # noqa: SLF001
+        pix = Candidate.c._hpx
 
         ranges: multirange[int] = multirange()
 
@@ -1438,7 +1438,7 @@ class ArchiveDB(ArchiveDBClient):
         :param jd_start: minimum JD of exposure start
         :param jd_end: maximum JD of exposure start
         """
-        condition, orders = self._healpix_search_condition(
+        condition, _orders = self._healpix_search_condition(
             pixels=pixels,
             jd_min=jd_start,
             jd_max=jd_end,
@@ -1486,8 +1486,4 @@ def consumer_groups_command() -> None:
     )
     if args.action == "remove":
         archive.remove_consumer_group(args.group_name)
-    print(  # noqa: T201
-        json.dumps(
-            list(map(lambda v: dict(v), archive.get_consumer_groups())), indent=1
-        )
-    )
+    print(json.dumps(list(map(dict, archive.get_consumer_groups())), indent=1))

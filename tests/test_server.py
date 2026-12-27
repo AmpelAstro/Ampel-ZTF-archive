@@ -371,9 +371,9 @@ def _instant_timeout(monkeypatch: pytest.MonkeyPatch):
 
 
 @pytest.mark.asyncio
+@pytest.mark.usefixtures("_instant_timeout")
 async def test_query_canceled(
     authed_integration_client: httpx.AsyncClient,
-    _instant_timeout,  # noqa: PT019
 ):
     """
     Statement timeouts raise a helpful error

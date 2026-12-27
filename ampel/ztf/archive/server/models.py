@@ -380,7 +380,7 @@ class Cutout(BaseModel):
     # https://github.com/pydantic/pydantic/issues/7000
     stampData: Annotated[
         bytes,
-        PlainSerializer(lambda v: b64encode(v), return_type=bytes, when_used="json"),
+        PlainSerializer(b64encode, return_type=bytes, when_used="json"),
     ]
 
 

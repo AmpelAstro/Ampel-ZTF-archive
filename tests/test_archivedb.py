@@ -583,7 +583,7 @@ def test_topic_to_read_queue(alert_archive, selection):
 def test_cone_search(alert_archive):
     db = ArchiveDB(alert_archive)
     group = secrets.token_urlsafe()
-    chunk_id, alerts = list(
+    _chunk_id, alerts = list(
         db.get_alerts_in_cone(
             ra=0,
             dec=0,
@@ -600,7 +600,7 @@ def test_cone_search(alert_archive):
 def test_healpix_search(empty_archive, nside, ipix):
     db = ArchiveDB(empty_archive)
     secrets.token_urlsafe()
-    condition, order = db._healpix_search_condition(
+    condition, _order = db._healpix_search_condition(
         pixels={nside: ipix}, jd_min=-1, jd_max=1
     )
     assert isinstance(condition, BooleanClauseList)
