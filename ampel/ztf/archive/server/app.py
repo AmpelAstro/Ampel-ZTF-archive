@@ -331,7 +331,7 @@ def get_alerts_in_time_range(
     jd_end: float = Query(..., description="Latest observation jd"),
     with_history: bool = False,
     chunk_size: int = Query(
-        100, gt=0, lte=10000, description="Number of alerts to return per page"
+        100, gt=0, le=10000, description="Number of alerts to return per page"
     ),
     resume_token: Optional[str] = Query(
         None,
@@ -383,7 +383,7 @@ def get_alerts_in_cone(
     ),
     with_history: bool = False,
     chunk_size: int = Query(
-        100, gt=0, lte=10000, description="Number of alerts to return per page"
+        100, gt=0, le=10000, description="Number of alerts to return per page"
     ),
     resume_token: Optional[str] = Query(
         None,
@@ -496,7 +496,7 @@ def get_alerts_in_healpix_pixel(
     ),
     with_history: bool = False,
     chunk_size: int = Query(
-        100, gt=0, lte=10000, description="Number of alerts to return per page"
+        100, gt=0, le=10000, description="Number of alerts to return per page"
     ),
     resume_token: Optional[str] = Query(
         None,

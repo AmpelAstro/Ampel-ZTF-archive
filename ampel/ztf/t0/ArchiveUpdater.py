@@ -15,7 +15,6 @@ from astropy_healpix import lonlat_to_healpix
 from packaging.version import Version
 from sqlalchemy import Connection, UniqueConstraint, bindparam, select
 from sqlalchemy.dialects import postgresql
-from sqlalchemy.sql import Select
 from sqlalchemy.sql.expression import func, tuple_
 
 from ampel.ztf.archive.ArchiveDBClient import ArchiveDBClient
@@ -210,7 +209,7 @@ class ArchiveUpdater(ArchiveDBClient):
 
         # collect the ids of the rows in an array and insert into the bridge table
         bridge = self._meta.tables[f"alert_{label}_pivot"]
-        source: Select[Any] = select(
+        source: Any = select(
             bindparam("alert_id"),
             func.array_agg(history.columns[f"{label}_id"]),
         ).where(target)

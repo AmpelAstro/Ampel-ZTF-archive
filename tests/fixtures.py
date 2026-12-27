@@ -91,7 +91,7 @@ def archive(integration):
         port = json.loads(info)[0]["NetworkSettings"]["Ports"]["5432/tcp"][0][
             "HostPort"
         ]
-        yield f"postgresql://ampel:{password}@localhost:{port}/ztfarchive"
+        yield f"postgresql+psycopg2://ampel:{password}@localhost:{port}/ztfarchive"
     finally:
         if container is not None:
             subprocess.call(["docker", "stop", container], stdout=subprocess.DEVNULL)
