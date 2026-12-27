@@ -26,6 +26,7 @@ from typing import (
 
 import sqlalchemy
 from sqlalchemy import Join, RowMapping, and_, or_, select, text, update
+from sqlalchemy.dialects.postgresql import distinct_on
 from sqlalchemy.engine.base import Connection
 from sqlalchemy.sql.elements import (
     ColumnClause,
@@ -640,7 +641,7 @@ class ArchiveDB(ArchiveDBClient):
         if limit is not None:
             alert_base = alert_base.limit(limit).offset(skip)
         if distinct:
-            return alert_base.distinct(Alert.c.objectId)
+            return alert_base.ext(distinct_on(Alert.c.objectId))
         return alert_base
 
     def _build_alert_query(
@@ -802,7 +803,7 @@ class ArchiveDB(ArchiveDBClient):
             select(Alert.c.objectId, prv_candidate_id)
             .select_from(Alert.join(Pivot, isouter=True))
             .where(condition)
-            .distinct(prv_candidate_id)
+            .ext(distinct_on(prv_candidate_id))
             .alias()
         )
         prv_candidates = PrvCandidate.join(
@@ -827,7 +828,7 @@ class ArchiveDB(ArchiveDBClient):
                 select(upper_limit_id)
                 .select_from(Alert.join(UpperLimitPivot, isouter=True))
                 .where(condition)
-                .distinct(upper_limit_id)
+                .ext(distinct_on(upper_limit_id))
                 .alias()
             )
             upper_limits = UpperLimit.join(
