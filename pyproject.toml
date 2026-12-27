@@ -73,6 +73,10 @@ filterwarnings = [
     "error",
     "default::pytest.PytestUnraisableExceptionWarning",
     "ignore:datetime\\.datetime\\.utcnow\\(\\) is deprecated:DeprecationWarning:botocore",
+    # fastapi (as of 0.115.x) still calls the deprecated asyncio.iscoroutinefunction
+    # internally; it's slated for removal in 3.16 but fastapi hasn't migrated to
+    # inspect.iscoroutinefunction() yet. Not something we can fix in our own code.
+    "ignore:'asyncio\\.iscoroutinefunction' is deprecated.*:DeprecationWarning:fastapi",
 ]
 
 [tool.mypy]
