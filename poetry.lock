@@ -194,18 +194,18 @@ files = [
 
 [[package]]
 name = "boto3"
-version = "1.45.8"
+version = "1.45.11"
 description = "The AWS SDK for Python (Boto3)"
 optional = false
 python-versions = ">=3.10"
 groups = ["main", "dev"]
 files = [
-    {file = "boto3-1.45.8-py3-none-any.whl", hash = "sha256:a431015e3ceb770c82c8742c43ab0371045576f36931ed9701698602d20dd974"},
-    {file = "boto3-1.45.8.tar.gz", hash = "sha256:0e86307c47e7306b8625554d3c611e5a13024864c7bca670dd25211f20977b22"},
+    {file = "boto3-1.45.11-py3-none-any.whl", hash = "sha256:288727074da59b1950d4ad9c849511e3240a4d8fc8ab52e15fc01cd417ad0268"},
+    {file = "boto3-1.45.11.tar.gz", hash = "sha256:c840554b55b763a8126c8565af7c81a3b7fa4a45cc109fe72f45db8f840a34cd"},
 ]
 
 [package.dependencies]
-botocore = ">=1.45.8,<1.46.0"
+botocore = ">=1.45.11,<1.46.0"
 jmespath = ">=0.7.1,<2.0.0"
 s3transfer = ">=0.19.0,<0.20.0"
 
@@ -695,14 +695,14 @@ xray = ["mypy-boto3-xray (>=1.45.0,<1.46.0)"]
 
 [[package]]
 name = "botocore"
-version = "1.45.8"
+version = "1.45.11"
 description = "Low-level, data-driven core of boto 3."
 optional = false
 python-versions = ">=3.10"
 groups = ["main", "dev"]
 files = [
-    {file = "botocore-1.45.8-py3-none-any.whl", hash = "sha256:5f17347946d1d13293c2ffba1b8c3ea614adf7a1e55f15190db1325527f05464"},
-    {file = "botocore-1.45.8.tar.gz", hash = "sha256:af24fc2f48b7219ebf327d277c0f1be9bced28151f8a3635e98a5c3c8f4f48b6"},
+    {file = "botocore-1.45.11-py3-none-any.whl", hash = "sha256:43607ae241b05d5e1b71898ab635a921b42a09bdd91f0406389d4395ed552475"},
+    {file = "botocore-1.45.11.tar.gz", hash = "sha256:1e685641174232f8602a3fef9154b9de1fed3c1068c0cae403449f836f46a2ea"},
 ]
 
 [package.dependencies]
@@ -1274,15 +1274,15 @@ ssh = ["bcrypt (>=3.1.5)"]
 
 [[package]]
 name = "fastapi"
-version = "0.169.1"
+version = "0.170.8"
 description = "FastAPI framework, high performance, easy to learn, fast to code, ready for production"
 optional = true
 python-versions = ">=3.11"
 groups = ["main"]
 markers = "extra == \"server\""
 files = [
-    {file = "fastapi-0.169.1-py3-none-any.whl", hash = "sha256:36fc8b54417050d6f22dda732c604764e0a433130430019cca8b9ade5ebca995"},
-    {file = "fastapi-0.169.1.tar.gz", hash = "sha256:2c3bdf812f96a5c4da374312e888acf53616422f1bd37245ad012d8fd8fb1538"},
+    {file = "fastapi-0.170.8-py3-none-any.whl", hash = "sha256:f0e181b83c1b1f6e340d74e1506ff6c344495273b5bf910f6f73af6a9961f8ce"},
+    {file = "fastapi-0.170.8.tar.gz", hash = "sha256:f73dcb3d193a2ad9bdeb811e12498bf874ca686e38443d6c674a69f423abd677"},
 ]
 
 [package.dependencies]
@@ -1303,54 +1303,67 @@ standard-no-fastapi-cloud-cli = ["email-validator (>=2.0.0)", "fastapi-cli[stand
 
 [[package]]
 name = "fastavro"
-version = "1.14.0"
+version = "1.16.0"
 description = "Fast read/write of AVRO files"
 optional = false
 python-versions = ">=3.11"
 groups = ["main"]
 files = [
-    {file = "fastavro-1.14.0-cp311-cp311-macosx_10_9_universal2.whl", hash = "sha256:bad74f4f9563df8300b3401cd9da5c87c40180552bd949e5e7f077b6eba3e126"},
-    {file = "fastavro-1.14.0-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:1d2b5fbe938e178559ca305d8610201ac38fa759a2ddd1695cba8996f8d8cab0"},
-    {file = "fastavro-1.14.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:dbbac667fdf00726b8cc89599822f8e7ce3439b44441aee25d23babff32cf8f4"},
-    {file = "fastavro-1.14.0-cp311-cp311-musllinux_1_2_aarch64.whl", hash = "sha256:0bdd8e6cfc40225802ab3f388b0baa386219980b4398119ce320ca89d1087db8"},
-    {file = "fastavro-1.14.0-cp311-cp311-musllinux_1_2_x86_64.whl", hash = "sha256:6386c2bccc8e0ff31655d9ecf56d99f3f088371d34143a55e772334c9f61c6dd"},
-    {file = "fastavro-1.14.0-cp311-cp311-win_amd64.whl", hash = "sha256:b07df2fa1cc835f273375ba84fe64bbb2070b5c190d3025a13f4ce2e02c5b958"},
-    {file = "fastavro-1.14.0-cp311-cp311-win_arm64.whl", hash = "sha256:4f76696b241e3646b95347b5402729386597db4d500ba3a6945b111197ab59f5"},
-    {file = "fastavro-1.14.0-cp312-cp312-macosx_10_13_universal2.whl", hash = "sha256:3079cb4c0088dab87adcdf18bd870a1521e5020d470a02182cdbbb8e41d5f060"},
-    {file = "fastavro-1.14.0-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:a02e804fea18b3303323fa9a33ad8806089e23df68ce6ddbe606f5baae05c7f0"},
-    {file = "fastavro-1.14.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:6b011722820df4981710e2485c2dd62787e26750e170b5748615000f28621447"},
-    {file = "fastavro-1.14.0-cp312-cp312-musllinux_1_2_aarch64.whl", hash = "sha256:25247fa9880371fd0c78eaa048f3b743f9d811da6706a91680d733e8efc995b2"},
-    {file = "fastavro-1.14.0-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:3312e4cdd3e6aa77839209a6a5f8a4bc02e66548b1c5b561763d4515a6b50767"},
-    {file = "fastavro-1.14.0-cp312-cp312-win_amd64.whl", hash = "sha256:4aa6612dc501026ec68d021a24b68f8d661d7648834c953d29561c9876c79d95"},
-    {file = "fastavro-1.14.0-cp312-cp312-win_arm64.whl", hash = "sha256:eb7fc0c4cff5ce56b0a88d05e8263441a9d99fca298c0946215c5f00a0a74945"},
-    {file = "fastavro-1.14.0-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:b582ed023de6851e7f6331b40551439dcfee50245fa1934cec01aadb5eb28062"},
-    {file = "fastavro-1.14.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:114661bc875a796473420bda64b1a6d13f439fc2477e8f4de3a64e4dfb450766"},
-    {file = "fastavro-1.14.0-cp313-cp313-musllinux_1_2_aarch64.whl", hash = "sha256:ac346ca21e8dfe65ae9ce20b17eba21de57495fec62ea0bd8deb15cf7353fc79"},
-    {file = "fastavro-1.14.0-cp313-cp313-musllinux_1_2_x86_64.whl", hash = "sha256:002fe4b095acf6a74ffb1c1d50d056720b48bcf50f3e2883ff86dfd2a88501d8"},
-    {file = "fastavro-1.14.0-cp313-cp313-win_amd64.whl", hash = "sha256:7537da515995aa34b64d3b9544d959efdcb1bc136d017ff95ecdf583fcf18926"},
-    {file = "fastavro-1.14.0-cp313-cp313-win_arm64.whl", hash = "sha256:8f9859d03dff364c55a7bcd34733ab2198b418668180c326780adf04af410dc2"},
-    {file = "fastavro-1.14.0-cp314-cp314-macosx_10_15_universal2.whl", hash = "sha256:a3cda1b9b9ad5de7d06db4236fe10521648c08202ddf822a4dd2212930f0ed30"},
-    {file = "fastavro-1.14.0-cp314-cp314-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:d10d5a0ab6b90394fd6eba061795286befa273c8bf0e78ab3fb0cde56394c8b3"},
-    {file = "fastavro-1.14.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:a311019652e3535f495c03b6715c2832d7826f72581b65167cd01bbdc3bb2bf1"},
-    {file = "fastavro-1.14.0-cp314-cp314-musllinux_1_2_aarch64.whl", hash = "sha256:32527a1d669f952e5b78effe61f113f0e4f2d5fd9389d8490389b234f1b5f118"},
-    {file = "fastavro-1.14.0-cp314-cp314-musllinux_1_2_x86_64.whl", hash = "sha256:d44ef418c15e16625ada303a95474e8dd71d88ccc7a319dbaa5379ee936f24e6"},
-    {file = "fastavro-1.14.0-cp314-cp314-win_amd64.whl", hash = "sha256:7d2130d5ce822f8f1ba12c28e07ed5fa3c9023e6bae9ad80a3efe1eb012298ed"},
-    {file = "fastavro-1.14.0-cp314-cp314-win_arm64.whl", hash = "sha256:bc50714e38f02c497c05a1e32248199251a63a1b6c593886a80586e7a8769103"},
-    {file = "fastavro-1.14.0-cp314-cp314t-macosx_10_15_universal2.whl", hash = "sha256:5c391e41628cf97866b19d50e4e87413312a6e74f4c49735306a1790b05e8362"},
-    {file = "fastavro-1.14.0-cp314-cp314t-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:f7f323768c726ab9d8e6f91a1744f96f69cbbd69f0b1d2bbf34e2eb1311a8e94"},
-    {file = "fastavro-1.14.0-cp314-cp314t-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:36e641df9f18dea83099515eb62af8d155c67e2aaffdf0d082437c37d787997f"},
-    {file = "fastavro-1.14.0-cp314-cp314t-musllinux_1_2_aarch64.whl", hash = "sha256:43dd6d224a9a4e3834dd4fc47c22f98cf77c1cd904c7415020dc61a4b96b4a9c"},
-    {file = "fastavro-1.14.0-cp314-cp314t-musllinux_1_2_x86_64.whl", hash = "sha256:0862ff71b584607df88e559ebb4bc55bc234eca2d518a50be1c2db242ea04367"},
-    {file = "fastavro-1.14.0-cp314-cp314t-win_amd64.whl", hash = "sha256:b155da9511775d46c71b3fb01941a765dd78f36438a6b409e4aa9d0a57c535ef"},
-    {file = "fastavro-1.14.0-cp314-cp314t-win_arm64.whl", hash = "sha256:6a31e6591db33fa68ae8c3f2354efa09947e99d5957b47c959ce0e189012fdb1"},
-    {file = "fastavro-1.14.0-cp315-cp315-macosx_10_15_universal2.whl", hash = "sha256:00b9456e45f006949eb3d673d142943feb8ce242d55efbb50bbcab797d93d068"},
-    {file = "fastavro-1.14.0-cp315-cp315-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:b547502a0f62563485e53bad727c27cc5d04af620c25b99e8e1884d9807e2bc2"},
-    {file = "fastavro-1.14.0-cp315-cp315-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:2c1118fba2fb98fde28271a4f793b8517ff85efd11a6bc525f124e4cc9d3a7ed"},
-    {file = "fastavro-1.14.0-cp315-cp315-musllinux_1_2_aarch64.whl", hash = "sha256:be63546d25606661dda499bde8b69604e138c58bbd96663808b462e725f129c5"},
-    {file = "fastavro-1.14.0-cp315-cp315-musllinux_1_2_x86_64.whl", hash = "sha256:f80717952e05241e24a6c6fd942d956352b1ac7439f67a5542e8285b78118932"},
-    {file = "fastavro-1.14.0-cp315-cp315-win_amd64.whl", hash = "sha256:197d5536c05c29a7b013e5f84c4ea116c822da929d0df8ce5be83abe84095033"},
-    {file = "fastavro-1.14.0-cp315-cp315-win_arm64.whl", hash = "sha256:08538931b6dd05ee5ad5b2b9293f3422fe5ff7abac80d87da59e3c2748c1c673"},
-    {file = "fastavro-1.14.0.tar.gz", hash = "sha256:4f613bc4d666ccc25b6568197f223ecab691016147ed3ac9b851bd75446f0e75"},
+    {file = "fastavro-1.16.0-cp311-cp311-macosx_10_9_universal2.whl", hash = "sha256:20d2e03457bc8934dd0b285a3698d0a13ecf84a8c4af75a56d7ee35dda1d87ef"},
+    {file = "fastavro-1.16.0-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:263123873e21becd828e029367e303137b232f1f2b96c98618799793700b6ba9"},
+    {file = "fastavro-1.16.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:8c96b6ffa600d4c8f62bb7fdeb037ad864e587ac2b5e30e94b94e2614399f823"},
+    {file = "fastavro-1.16.0-cp311-cp311-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl", hash = "sha256:b6c4d8fbdb58fdc4c4d64a546a282dac5ac48df261ca0757821d0be6b40126fa"},
+    {file = "fastavro-1.16.0-cp311-cp311-musllinux_1_2_aarch64.whl", hash = "sha256:7505c72e6559a1bf89def4bf1767511982d8ffa20c7b086dde47bd8ea4a28fa5"},
+    {file = "fastavro-1.16.0-cp311-cp311-musllinux_1_2_riscv64.whl", hash = "sha256:c1f8838579f5e46161e1d5ac0097d962eb26d4c08811c3133087eac1a2f8c612"},
+    {file = "fastavro-1.16.0-cp311-cp311-musllinux_1_2_x86_64.whl", hash = "sha256:e7f6ff2c470ccdd4957c466c949b5215e2594621c41951d52ac48ddb129ebc5e"},
+    {file = "fastavro-1.16.0-cp311-cp311-win_amd64.whl", hash = "sha256:e5bffd9daf7dd47ff12bc9f588a1adc8038fba9fcf74cce5d73400d128c71461"},
+    {file = "fastavro-1.16.0-cp311-cp311-win_arm64.whl", hash = "sha256:9311c7798d620ef6b3e80210a680eb9ac0c5eb9a41f2a8718bedd80076021f32"},
+    {file = "fastavro-1.16.0-cp312-cp312-macosx_10_13_universal2.whl", hash = "sha256:656607ab75045e84274e798080ed54c590ecc493aa151a5dcd5979d80c762722"},
+    {file = "fastavro-1.16.0-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:0d82035c9c4271b023449a4ca4b084b58388a5bed000e7e5e3ae7bf779958968"},
+    {file = "fastavro-1.16.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:cfee64483b2201a434ce66f54d9ad82e7d150aa4488417d2b9ec891d443bb96e"},
+    {file = "fastavro-1.16.0-cp312-cp312-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl", hash = "sha256:5974aeb35e8c04dbc47993bc14354aa98d772e21a4bdb0cd0f966ce492e94ffa"},
+    {file = "fastavro-1.16.0-cp312-cp312-musllinux_1_2_aarch64.whl", hash = "sha256:f3a05c8b101991c1b116f9f4ebcf84c84e8969b5f1c3f37d3b12590d949339b9"},
+    {file = "fastavro-1.16.0-cp312-cp312-musllinux_1_2_riscv64.whl", hash = "sha256:d0ddd8c945b8de995d79f172737b9f8a90be67c43694e3642a6f3af62839f889"},
+    {file = "fastavro-1.16.0-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:7a1d7cf081aa47148b162eb2455978b8bb438f7bea743971ccc80b23c7abc707"},
+    {file = "fastavro-1.16.0-cp312-cp312-win_amd64.whl", hash = "sha256:d54156186757aca18d03f9d62f12270271af69d71dd770f59f43004425542790"},
+    {file = "fastavro-1.16.0-cp312-cp312-win_arm64.whl", hash = "sha256:1a8d6ad1722b5e398f498c7b465c61c2f33bb3c9dfe42368cc8b96369b2ca6bc"},
+    {file = "fastavro-1.16.0-cp313-cp313-macosx_10_13_universal2.whl", hash = "sha256:8dd600a7fdd37a461066845bda9f8f610e7f05996ccab0c3430e46c9490802ad"},
+    {file = "fastavro-1.16.0-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:b8197e792407869977a605742f1ecd15b6876f4b6893678095e4349a1b6e8fe7"},
+    {file = "fastavro-1.16.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:f5c9b315b6c62c42d6d34b8b1cc4e3641d0fc0ac2f22f2c4321dbb40889e199c"},
+    {file = "fastavro-1.16.0-cp313-cp313-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl", hash = "sha256:b889e1e8834087a7d3f0f93b0cc99bcb7885ed25acf7709c871fc54d91f55c71"},
+    {file = "fastavro-1.16.0-cp313-cp313-musllinux_1_2_aarch64.whl", hash = "sha256:0adf47e2dcb09a864ccded192907fe89e3ce0863b742ce55333736fd0080c814"},
+    {file = "fastavro-1.16.0-cp313-cp313-musllinux_1_2_riscv64.whl", hash = "sha256:5a4067d879067813f8c95709d8914dfa1be15298cf5702db66309e323a2048e5"},
+    {file = "fastavro-1.16.0-cp313-cp313-musllinux_1_2_x86_64.whl", hash = "sha256:e61fea4b4967f4f87616afb250e8195c42e3e5fa1816f09cfd20408546bad711"},
+    {file = "fastavro-1.16.0-cp313-cp313-win_amd64.whl", hash = "sha256:54b59a7067e12491fec8df9ab91ef11192597ffecb457ae6b5027a2c5a0b0cef"},
+    {file = "fastavro-1.16.0-cp313-cp313-win_arm64.whl", hash = "sha256:73229213f92cc0e4f1631c3a3277ae2a813ec6c9c52f4ecbaa94b70718f7876a"},
+    {file = "fastavro-1.16.0-cp314-cp314-macosx_10_15_universal2.whl", hash = "sha256:8bee6bc363ffa4b1de982874fd603f3ec538187910534167f97d1067a309306c"},
+    {file = "fastavro-1.16.0-cp314-cp314-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:ede6ca901a8aab2ace37abcf56f94ce238d5154f835513fe6e506c277702daa1"},
+    {file = "fastavro-1.16.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:9500492ff46411597b64929708934f0cdda33b9fb6d7e90588a84a2b0bc8ad5c"},
+    {file = "fastavro-1.16.0-cp314-cp314-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl", hash = "sha256:8ab14ebf6588e32893dd62238ad506a21927c25f875386a3c16c15d80bc5e6ef"},
+    {file = "fastavro-1.16.0-cp314-cp314-musllinux_1_2_aarch64.whl", hash = "sha256:6020a0c8f48741033f01447173ed9a787c252b4506aec1dc2945ab8d73b656eb"},
+    {file = "fastavro-1.16.0-cp314-cp314-musllinux_1_2_riscv64.whl", hash = "sha256:06a7d8d962f23d821223a96dcdf808ba6816fdf80381db2be6dfd44bbcd89e4b"},
+    {file = "fastavro-1.16.0-cp314-cp314-musllinux_1_2_x86_64.whl", hash = "sha256:01fceec2fb433fb61c5e02729852db39938973d83e0035fa924cf00ec7933225"},
+    {file = "fastavro-1.16.0-cp314-cp314-win_amd64.whl", hash = "sha256:180c6ee7b76c3ae75b1fa9768fdedbc9d3b8a57c12aa2d7bafd0e7d7390d711e"},
+    {file = "fastavro-1.16.0-cp314-cp314-win_arm64.whl", hash = "sha256:69431428074d08ba532e88cf2fca7a32c11a4dd80121d038f5de35fe5f05b851"},
+    {file = "fastavro-1.16.0-cp314-cp314t-macosx_10_15_universal2.whl", hash = "sha256:be913875bbc84a76420dcff5865b18eef89fa373d70c487b9299d0f583adae84"},
+    {file = "fastavro-1.16.0-cp314-cp314t-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:a8fd98f7170eb4e66ec28d3c23350cbfd299019831c4bba1235d21d28b4fd237"},
+    {file = "fastavro-1.16.0-cp314-cp314t-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:9dec1b26923d4aa83801405b7895bb2eddc15979b68ae12d1300c41fcce38ef1"},
+    {file = "fastavro-1.16.0-cp314-cp314t-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl", hash = "sha256:d380aa873afe7223cf6151145cc78c7928f829cf17ace4fe48d34307a712ae8c"},
+    {file = "fastavro-1.16.0-cp314-cp314t-musllinux_1_2_aarch64.whl", hash = "sha256:b27128ee657a676f7f0f5898ca3d5392013b3439a5668efb18b009d2deb97ec9"},
+    {file = "fastavro-1.16.0-cp314-cp314t-musllinux_1_2_riscv64.whl", hash = "sha256:722f717e1145ad3e5ad2e34f1178349c8018b16c10037935645fde00a8b18eff"},
+    {file = "fastavro-1.16.0-cp314-cp314t-musllinux_1_2_x86_64.whl", hash = "sha256:82f32f2c24fc117d9233a86d863c79eee400a8637353c073941dc28f20c6360f"},
+    {file = "fastavro-1.16.0-cp314-cp314t-win_amd64.whl", hash = "sha256:2a61ba60764fe303ba898fb30a896a968b3055fc24e69cec853820d596a115fb"},
+    {file = "fastavro-1.16.0-cp314-cp314t-win_arm64.whl", hash = "sha256:172cff66e31d29a7b0efe1f80e59ace3964936679282411b57d9c7259a9aee9a"},
+    {file = "fastavro-1.16.0-cp315-cp315-macosx_10_15_universal2.whl", hash = "sha256:9adb84665366f90848325412d4f3576ad288cf25043ad8f31e86b21793f4830c"},
+    {file = "fastavro-1.16.0-cp315-cp315-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:9af63ae0dc714402540aea03a8d0d5827c3c2e40dc62b13454192ce40c2e1857"},
+    {file = "fastavro-1.16.0-cp315-cp315-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:9dce6b34bde208a3462c1275b7509b01c49c7fd4a53bb0d8f8ffb5f611e3c8ba"},
+    {file = "fastavro-1.16.0-cp315-cp315-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl", hash = "sha256:2de8c94bb78490e6033c6af3d9fb226b13d48aed7a729ff4920957160d448181"},
+    {file = "fastavro-1.16.0-cp315-cp315-musllinux_1_2_aarch64.whl", hash = "sha256:f9bb1b4a967694c27260512b23328fbaab2c8cb0a2e23619158a05838d6ef45e"},
+    {file = "fastavro-1.16.0-cp315-cp315-musllinux_1_2_riscv64.whl", hash = "sha256:e96e85b96f09c63c934757839e32ef61a9af79332c51fbcb4d4bd49771f5626f"},
+    {file = "fastavro-1.16.0-cp315-cp315-musllinux_1_2_x86_64.whl", hash = "sha256:9fdae5e22e90c8a80d11e57e4dbad2a2dc4b692b5cf28d9049fddca42ce0b10d"},
+    {file = "fastavro-1.16.0-cp315-cp315-win_amd64.whl", hash = "sha256:6b7a64715575e4da33fc27a0d8453c148adc3ef374870cadaea0a438cc233589"},
+    {file = "fastavro-1.16.0-cp315-cp315-win_arm64.whl", hash = "sha256:f4888add9c99cffe5149795be3ac7457b0960c89196166f7d88fc4291b185d16"},
+    {file = "fastavro-1.16.0.tar.gz", hash = "sha256:a727ceec9b80de5d3ac19b3d890c070549a5789044e5f2ff62a8633a4d139c2a"},
 ]
 
 [package.extras]
@@ -2948,4 +2961,4 @@ server = ["fastapi", "pydantic", "pydantic-settings", "uvicorn"]
 [metadata]
 lock-version = "2.1"
 python-versions = "^3.11"
-content-hash = "cb907ed7b05c77d2b350833affad5f680384c1e4e6f1b3a70ae1d91437f7e854"
+content-hash = "c468cd74b85a9d26a201d4b154f2840e48b2e920da1a71960cece747bbb22795"

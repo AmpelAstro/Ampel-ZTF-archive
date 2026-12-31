@@ -30,7 +30,7 @@ ampel-ztf-archive-consumer-groups = 'ampel.ztf.archive.ArchiveDB:consumer_groups
 python = "^3.11"
 sqlalchemy = "~2.1.0"
 psycopg2 = "^2.8.6"
-fastapi = {version = "^0.169.0", optional = true}
+fastapi = {version = "^0.170.0", optional = true}
 pydantic = {version = "^2", optional = true}
 PyJWT = {version = "^2.1.0", extras = ["server"]}
 boto3 = "^1.19.2"
